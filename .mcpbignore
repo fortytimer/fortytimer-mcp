@@ -3,3 +3,7 @@ tsconfig.json
 .gitignore
 .mcpbignore
 *.mcpb
+
+# Intern bzw. Geheimnisse - nie ins Extension-Paket
+SUBMISSION.md
+.env
