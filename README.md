@@ -1,10 +1,14 @@
 # fortyTimer MCP Server (read-only)
 
 A thin MCP server that exposes the read-only API of a [fortyTimer](https://fortytimer.de)
-installation as tools for MCP clients (Claude Desktop, Claude Code and others).
+installation as tools for MCP clients (Claude Code, Claude Desktop and others).
 The server contains no business logic of its own – authorization, visibility
 scoping and data minimization are enforced exclusively by the fortyTimer
 installation the user connects to.
+
+The repository is both a **Claude Code plugin** (`.claude-plugin/plugin.json`)
+and the source of the **Claude Desktop extension** (`manifest.json`,
+packaged as `.mcpb`). Both run the same server code from `dist/index.js`.
 
 ## Requirements
 
@@ -15,8 +19,27 @@ installation the user connects to.
    It inherits the visibility of its owner's account (admin: all users,
    supervisor: own approver groups, employee: self only) and can never
    modify anything (GET only, `read` ability).
-3. **Node.js ≥ 18** (bundled automatically when installed as a Claude
-   Desktop extension).
+3. **Node.js ≥ 18** on the user's computer (when installed as a Claude Code
+   plugin), or the Node runtime used by Claude Desktop (when installed as a
+   Claude Desktop extension).
+
+## Installation (Claude Code plugin)
+
+Install the plugin `fortytimer` from the Claude directory via `/plugin` in
+Claude Code. During installation Claude Code asks for two values:
+
+| Field | Value |
+|---|---|
+| fortyTimer URL | Base URL of your installation, e.g. `https://fortytimer.example.com` (for subdirectory installations include the path, e.g. `https://example.com/fortytimer/public`) |
+| API token | Your personal token from fortyTimer → Profile → Security |
+
+The token is marked as sensitive and stored in the operating system's secure
+credential store, not in `settings.json`. Change the values later with
+`/plugin configure`.
+
+The plugin starts the local server with `node ${CLAUDE_PLUGIN_ROOT}/dist/index.js`.
+Its runtime dependencies (`@modelcontextprotocol/sdk`, `zod`) are installed by
+Claude Code from the committed `package-lock.json`.
 
 ## Installation (Claude Desktop extension)
 
@@ -55,6 +78,10 @@ npm install
 npm run build
 ```
 
+`dist/` is committed on purpose: the Claude Code plugin is copied from the
+repository, not built. Run `npm run build` before every commit that changes
+`src/`.
+
 Packaging as a Claude Desktop extension:
 
 ```bash
@@ -91,6 +118,20 @@ npx @modelcontextprotocol/inspector node dist/index.js
 
 (Set the environment variables `FORTYTIMER_URL` / `FORTYTIMER_TOKEN` in the
 Inspector UI under "Environment Variables".)
+
+## What this plugin runs, sends and fetches
+
+- **Runs:** one local process, `node dist/index.js` (the MCP server, stdio
+  transport). No hooks, no scripts, no background services.
+- **Sends:** `GET` requests to the fortyTimer URL configured by the user,
+  and only there – the endpoints under `/api/v1/` behind the tools listed
+  above. Each request carries the user's API token as an
+  `Authorization: Bearer` header. Tool parameters (dates, user and project
+  IDs, filters) are sent as query parameters.
+- **Fetches:** the JSON responses of those endpoints, which it returns to
+  the MCP client.
+- **Does not:** contact any other host, send telemetry, write files, store
+  data or modify anything in fortyTimer (the API is read-only).
 
 ## Privacy Policy
 

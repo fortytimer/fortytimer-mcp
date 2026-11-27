@@ -1,0 +1,43 @@
+{
+    "name": "fortytimer",
+    "displayName": "fortyTimer",
+    "version": "0.4.0",
+    "description": "Read-only access to fortyTimer: flextime and vacation balances, work and project times, leave requests, project budgets.",
+    "author": {
+        "name": "fortytwo Consulting GbR",
+        "url": "https://github.com/fortytimer"
+    },
+    "homepage": "https://fortytimer.de",
+    "repository": "https://github.com/fortytimer/fortytimer-mcp",
+    "license": "MIT",
+    "keywords": ["zeiterfassung", "time tracking", "fortytimer", "gleitzeit", "flextime", "vacation", "urlaub"],
+    "icon": "./icon.png",
+    "documentationUrl": "https://fortytimer.de/setup-guide.md",
+    "supportUrl": "https://fortytimer.de",
+    "privacyPolicyUrl": "https://fortytimer.de/privacy-policy.md",
+    "mcpServers": {
+        "fortytimer": {
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/dist/index.js"],
+            "env": {
+                "FORTYTIMER_URL": "${user_config.fortytimer_url}",
+                "FORTYTIMER_TOKEN": "${user_config.api_token}"
+            }
+        }
+    },
+    "userConfig": {
+        "fortytimer_url": {
+            "type": "string",
+            "title": "fortyTimer URL",
+            "description": "Base URL of your fortyTimer installation, e.g. https://fortytimer.example.com (for subdirectory installations include the path, e.g. https://example.com/fortytimer/public)",
+            "required": true
+        },
+        "api_token": {
+            "type": "string",
+            "title": "API token",
+            "description": "Personal API token from fortyTimer → Profile → Security → API tokens",
+            "required": true,
+            "sensitive": true
+        }
+    }
+}

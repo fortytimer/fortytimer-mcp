@@ -7,3 +7,6 @@ tsconfig.json
 # Intern bzw. Geheimnisse - nie ins Extension-Paket
 SUBMISSION.md
 .env
+
+# Claude-Code-Plugin-Dateien - gehoeren nicht ins Extension-Paket
+.claude-plugin/

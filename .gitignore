@@ -1,6 +1,8 @@
 node_modules/
-dist/
 .env
+
+# dist/ wird bewusst versioniert: Das Claude-Code-Plugin wird aus dem Repo
+# kopiert und nicht gebaut. Vor jedem Commit `npm run build` ausfuehren.
 
 # Gebaute Extension-Pakete (werden aus dem Quellstand erzeugt)
 *.mcpb
