@@ -84,7 +84,7 @@ function fail(error) {
 }
 const server = new McpServer({
     name: "fortytimer",
-    version: "0.4.0",
+    version: "0.4.1",
 });
 const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: true };
 const userIdParam = z

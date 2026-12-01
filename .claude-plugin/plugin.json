@@ -1,7 +1,7 @@
 {
     "name": "fortytimer",
     "displayName": "fortyTimer",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "Read-only access to fortyTimer: flextime and vacation balances, work and project times, leave requests, project budgets.",
     "author": {
         "name": "fortytwo Consulting GbR",
